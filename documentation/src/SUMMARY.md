@@ -6,6 +6,7 @@
   - [Primary Alias](./design/primary-alias-column.md)
   - [Minerva Notification Event Service](./design/notification_export.md)
   - [Minerva Notification Triggers](./design/notification_triggers.md)
+  - [1Optic Alarm Trigger Thresholds](./design/alarm-trigger-thresholds-console.md)
   - [Generic Event-Based Updating](./design/generic-event-based-updating.md)
   - [Entity Sets](./design/entity_sets.md)
   - [Trends Schema](./design/trends-schema.md)
