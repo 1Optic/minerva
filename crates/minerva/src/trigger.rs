@@ -6,7 +6,7 @@ use std::time::Duration;
 use log::{debug, error, trace};
 use regex::Regex;
 
-use pg_query::{ParseResult, parse as parse_sql, parse_plpgsql};
+use pg_query::{DeparseOptions, ParseResult, parse as parse_sql, parse_plpgsql};
 use postgres_types::ToSql;
 use serde::{Deserialize, Serialize};
 
@@ -138,7 +138,10 @@ fn equal_parse_result(first: &ParseResult, second: &ParseResult) -> bool {
         .nodes()
         .iter()
         .zip(second.protobuf.nodes())
-        .all(|(first_node, second_node)| first_node.0.deparse() == second_node.0.deparse())
+        .all(|(first_node, second_node)| {
+            first_node.0.deparse(DeparseOptions::default())
+                == second_node.0.deparse(DeparseOptions::default())
+        })
 }
 
 fn function_name(mapping_function: String) -> String {
@@ -249,8 +252,8 @@ impl Trigger {
             Some(_capture) => other.condition.clone().trim().to_string(),
             None => format!("SELECT ({})", other.condition.trim()),
         };
-        let this_condition_json = parse_sql(&this_condition).unwrap();
-        let other_condition_json = parse_sql(&other_condition).unwrap();
+        let this_condition_json = parse_sql(&this_condition, 0).unwrap();
+        let other_condition_json = parse_sql(&other_condition, 0).unwrap();
         if !equal_parse_result(&this_condition_json, &other_condition_json) {
             changes.push("change condition".to_string());
         }
@@ -263,8 +266,8 @@ impl Trigger {
             Some(_capture) => other.weight.clone().trim().to_string(),
             None => format!("SELECT ({})", other.weight.trim()),
         };
-        let this_weight_json = parse_sql(&this_weight).unwrap();
-        let other_weight_json = parse_sql(&other_weight).unwrap();
+        let this_weight_json = parse_sql(&this_weight, 0).unwrap();
+        let other_weight_json = parse_sql(&other_weight, 0).unwrap();
         if !equal_parse_result(&this_weight_json, &other_weight_json) {
             changes.push("change weight".to_string());
         }
@@ -277,8 +280,8 @@ impl Trigger {
             Some(_capture) => other.notification.clone().trim().to_string(),
             None => format!("SELECT ({})::text", other.notification.trim()),
         };
-        let this_notification_json = parse_sql(&this_notification).unwrap();
-        let other_notification_json = parse_sql(&other_notification).unwrap();
+        let this_notification_json = parse_sql(&this_notification, 0).unwrap();
+        let other_notification_json = parse_sql(&other_notification, 0).unwrap();
         if !equal_parse_result(&this_notification_json, &other_notification_json) {
             changes.push("change notification".to_string());
         }

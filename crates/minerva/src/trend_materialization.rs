@@ -267,8 +267,8 @@ impl TrendViewMaterialization {
     pub fn diff(&self, other: &TrendViewMaterialization) -> Vec<Box<dyn Change + Send>> {
         let mut changes: Vec<Box<dyn Change + Send>> = Vec::new();
 
-        let this_view_fingerprint = pg_query::fingerprint(&self.view).unwrap();
-        let other_view_finerprint = pg_query::fingerprint(&other.view).unwrap();
+        let this_view_fingerprint = pg_query::fingerprint(&self.view, 0, 0).unwrap();
+        let other_view_finerprint = pg_query::fingerprint(&other.view, 0, 0).unwrap();
 
         if this_view_fingerprint.hex != other_view_finerprint.hex {
             changes.push(Box::new(UpdateView {

@@ -416,7 +416,7 @@ impl MinervaInstance {
             if let Some(view_src) = &relation.query {
                 // Parse the SQL with the relation definition to find what tables it has as
                 // dependencies
-                match pg_query::parse(view_src) {
+                match pg_query::parse(view_src, 0) {
                     Err(e) => {
                         error!("Could not parse SQL of relation '{}': {e}", relation.name);
                     }
@@ -582,7 +582,7 @@ impl MinervaInstance {
 
             // Parse the SQL with the relation definition to find what tables it has as
             // dependencies
-            match pg_query::parse(&attribute_materialization.query) {
+            match pg_query::parse(&attribute_materialization.query, 0) {
                 Err(e) => {
                     error!(
                         "Could not parse SQL of attribute materialization '{attribute_materialization}': {e}",
@@ -630,7 +630,7 @@ impl MinervaInstance {
 
             // Parse the SQL with the relation definition to find what tables it has as
             // dependencies
-            match pg_query::parse(&virtual_entity.sql) {
+            match pg_query::parse(&virtual_entity.sql, 0) {
                 Err(e) => {
                     error!(
                         "Could not parse SQL of virtual entity '{}': {e}",
