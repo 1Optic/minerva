@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [9.48.0] - 2026-12-01
+
+### Fixed
+
+- Library: Fixed the ambiguity of attribute removal change name between attribute and notification stores
+
 ## [9.47.0] - 2026-11-17
 
 ### Changed
@@ -743,4 +749,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [9.45.2]: https://gitlab.1optic.io/hitc/Minerva/minerva/-/compare/9.45.1...9.45.2
 [9.45.3]: https://gitlab.1optic.io/hitc/Minerva/minerva/-/compare/9.45.2...9.45.3
 [9.47.0]: https://gitlab.1optic.io/hitc/Minerva/minerva/-/compare/9.45.3...9.47.0
-[Unreleased]: https://gitlab.1optic.io/hitc/Minerva/minerva/-/compare/9.47.0...HEAD
+[9.48.0]: https://gitlab.1optic.io/hitc/Minerva/minerva/-/compare/9.47.0...9.48.0
+[Unreleased]: https://gitlab.1optic.io/hitc/Minerva/minerva/-/compare/9.48.0...HEAD

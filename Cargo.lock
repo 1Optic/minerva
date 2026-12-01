@@ -2047,7 +2047,7 @@ dependencies = [
 
 [[package]]
 name = "integration-tests"
-version = "9.47.0"
+version = "9.48.0"
 dependencies = [
  "assert_cmd",
  "async-trait",
@@ -2436,7 +2436,7 @@ dependencies = [
 
 [[package]]
 name = "minerva"
-version = "9.47.0"
+version = "9.48.0"
 dependencies = [
  "async-trait",
  "bollard",
@@ -2479,7 +2479,7 @@ dependencies = [
 
 [[package]]
 name = "minerva-cli"
-version = "9.47.0"
+version = "9.48.0"
 dependencies = [
  "chrono",
  "clap",
@@ -2514,7 +2514,7 @@ dependencies = [
 
 [[package]]
 name = "minerva-event-service"
-version = "9.47.0"
+version = "9.48.0"
 dependencies = [
  "chrono",
  "deadpool-postgres",
@@ -2533,7 +2533,7 @@ dependencies = [
 
 [[package]]
 name = "minerva-service"
-version = "9.47.0"
+version = "9.48.0"
 dependencies = [
  "actix-cors",
  "actix-web",
